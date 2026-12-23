@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>편성판</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314181f'/%3E%3Cpath d='M7 9h18M7 16h12M7 23h7' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#14181f;--sub:#56606e;--line:#d9dee5;--ok:#0b7a45;--okbg:#e2f4ea;--mk:#8a5300;--mkbg:#fdf0d5;--no:#b3261e;--nobg:#fdeceb;--up:#56606e;--upbg:#e9ecf0}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:left}:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+main{max-width:1280px;margin:auto;padding:24px 20px 72px}[hidden]{display:none!important}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}h1{font-size:28px;font-weight:800;letter-spacing:-.02em}h2{font-size:20px;font-weight:750;margin:36px 0 12px;letter-spacing:-.01em}
+.sub{color:var(--sub);font-size:14px}.stale{color:var(--no);font-weight:650}
+.lead{font-size:22px;font-weight:700;line-height:1.4;margin:18px 0 0;letter-spacing:-.015em;text-wrap:balance}
+.stock{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:16px}
+.stock button{display:flex;flex-direction:column;justify-content:flex-start;background:var(--card);border-radius:14px;padding:14px 16px;border:2px solid transparent}.stock [aria-pressed=true]{border-color:var(--c)}
+.stock b{display:flex;align-items:center;gap:8px;font-weight:700}.dot{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}.stock span{display:block;color:var(--sub);font-size:14px;margin-top:2px}
+.todo{background:var(--card);border-radius:14px;overflow:hidden}.todo button{display:grid;grid-template-columns:92px 1fr;gap:2px 14px;width:100%;padding:12px 16px;border-top:1px solid var(--line)}.todo button:first-child{border-top:0}.todo button:hover,.ep:hover{background:#f7f9fb}
+.todo .more{display:block;text-align:center;font-weight:650;color:var(--sub)}.todo .d{font-weight:700;font-variant-numeric:tabular-nums}.todo .w{font-weight:600}.todo .t{grid-column:2;color:var(--sub);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.nav{display:flex;align-items:center;gap:8px;margin:36px 0 12px}.nav h2{margin:0 auto 0 0}.nav button{white-space:nowrap;background:var(--card);border-radius:10px;min-width:44px;height:44px;padding:0 14px;text-align:center;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.day{background:var(--card);border-radius:12px;padding:8px;min-height:120px}.day.today{box-shadow:0 0 0 2px var(--ink)}.day.past{background:#f6f7f9}
+.day>p{display:flex;justify-content:space-between;font-weight:700;font-size:14px;padding:2px 4px 6px;font-variant-numeric:tabular-nums}.day>p span{font-weight:600;color:var(--sub)}.day.today>p span{color:var(--ink)}
+.ep{display:block;width:100%;border-radius:9px;padding:8px 8px 9px;border-top:1px solid var(--line)}.ep .h{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub)}.ep .n{display:block;font-weight:650;font-size:15px;line-height:1.35;margin:3px 0 6px}
+.s{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap}.up{color:var(--up);background:var(--upbg)}.booked,.ready{color:var(--ok);background:var(--okbg)}.making,.idea{color:var(--mk);background:var(--mkbg)}.empty,.late{color:var(--no);background:var(--nobg)}
+.prop{font-size:13px;color:var(--sub);margin-left:5px}.bar{display:flex;gap:3px;margin-top:7px}.bar i{height:5px;flex:1;border-radius:3px;background:var(--line)}.bar i.y{background:var(--c)}
+.list{background:var(--card);border-radius:14px;padding:4px 8px}.list .ep:first-child{border-top:0}.list .ep{padding:12px 8px;border-radius:0}
+.ideas p{padding:10px 8px;border-top:1px solid var(--line)}.ideas p:first-child{border-top:0}.ideas b{display:block;font-size:14px;color:var(--sub);font-weight:650}
+dialog{border:0;border-radius:18px;padding:0;margin:auto;width:min(560px,calc(100vw - 24px));max-height:88vh;color:inherit}dialog::backdrop{background:#14181f88}.in{padding:22px}.in h3{font-size:22px;line-height:1.35;margin:8px 0 4px;letter-spacing:-.015em}
+.steps{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}.steps li{padding:8px 10px;border-radius:9px;background:var(--nobg);color:var(--no);font-weight:600;font-size:15px}.steps li.y{background:var(--okbg);color:var(--ok)}
+.box{background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px}.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.act button,.act a,#gate button{background:var(--ink);color:#fff;border-radius:10px;padding:11px 15px;font-weight:650;text-decoration:none;font-size:15px}.act .q{background:var(--bg);color:var(--ink)}
+#gate{max-width:380px;margin:18vh auto 0;padding:0 20px}#gate input{font:inherit;font-size:18px;width:100%;padding:13px 14px;border:1.5px solid #8b95a3;border-radius:10px;margin:14px 0 10px;background:#fff}#gate button{width:100%;text-align:center}#gate p[role]{color:var(--no);margin-top:10px;min-height:24px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:11px 16px;font-weight:600;width:max-content;max-width:92vw}
+@media(max-width:860px){main{padding:18px 14px 60px}.two{display:block}.grid{display:block}.day{min-height:0;margin-bottom:8px;padding:8px 10px}.day>p{justify-content:flex-start;gap:8px}.lead{font-size:20px}.todo button{grid-template-columns:76px 1fr;padding:12px}}
+</style></head><body>
+<form id="gate" hidden><h1>편성판</h1><label for="pw" class="sub">비밀번호를 한 번만 넣으면 이 기기에서는 다시 묻지 않습니다.</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" required><button>열기</button><p role="alert"></p></form>
+<main hidden><header><h1>편성판</h1><p class="sub" id="upd"></p></header><p class="lead" id="lead"></p><div class="stock" id="stock"></div>
+<div class="nav"><h2 id="wk"></h2><button data-w="-1" aria-label="지난주">◀</button><button data-w="0">이번 주</button><button data-w="1" aria-label="다음 주">▶</button></div><div class="grid" id="grid"></div>
+<div class="two"><section><h2>대표님 하실 일</h2><div class="todo" id="me"></div></section><section><h2>클로드가 할 일</h2><div class="todo" id="ai"></div></section></div>
+<div class="two"><section><h2>날짜가 안 잡힌 편</h2><div class="list" id="nodate"></div></section><section><h2>최근 올린 편</h2><div class="list" id="recent"></div></section></div>
+<section><h2>소재 후보</h2><div class="list ideas" id="ideas"></div></section></main>
+<dialog id="dlg" aria-labelledby="dt"><div class="in" id="din"></div></dialog><div id="toast" role="status" hidden></div>
+<script>
+const $=s=>document.querySelector(s),X=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),W="일월화수목금토",K={up:"올림",booked:"예약됨",ready:"준비 완료",making:"만드는 중",idea:"소재만",empty:"비어 있음",late:"날짜 지남"};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,0)}-${String(d.getDate()).padStart(2,0)}`,D=s=>new Date(s+"T00:00"),add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},md=s=>`${D(s).getMonth()+1}/${D(s).getDate()}`,mdw=s=>`${md(s)} ${W[D(s).getDay()]}`;
+let B,CH,T,wk=0,only=null,items=[],all={};
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt());
+async function open_(pw){const p=await(await fetch("data.enc.json",{cache:"no-store"})).json(),s=crypto.subtle,k=await s.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]),
+ key=await s.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:ub(p.salt),iterations:p.iter},k,{name:"AES-GCM",length:256},false,["decrypt"]);let r;
+ try{r=await s.decrypt({name:"AES-GCM",iv:ub(p.iv)},key,ub(p.ct))}catch{throw Error("pw")}return JSON.parse(new TextDecoder().decode(r))}
+async function start(pw){try{B=await open_(pw);localStorage.board=pw;$("#gate").hidden=true;$("main").hidden=false;draw()}catch(e){$("#gate").hidden=false;if(e.message=="pw")localStorage.removeItem("board");$("#gate [role]").textContent=e.message=="pw"?"비밀번호가 다릅니다. 다시 넣어 주세요.":"내용을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요."}}
+$("#gate").onsubmit=e=>{e.preventDefault();start($("#pw").value.trim().toLowerCase())};
+
+function slot(c,d){const s=c.slots[W[D(d).getDay()]];return s&&d>=(c.from||"")?s:null}
+function on(d){const o=[];for(const c of B.channels){if(only&&only!=c.id)continue;const e=B.episodes.filter(e=>e.ch==c.id&&e.date==d),s=slot(c,d);
+  if(e.length)e.forEach(x=>o.push({...x,s}));else if(s&&d>=T)o.push({ch:c.id,date:d,state:"empty",steps:[],s})}return o}
+const st=e=>e.date&&e.date<T&&e.state!="up"?"late":e.state;
+function card(e,big){const c=CH[e.ch],i=items.push(e)-1,z=st(e);return `<button class="ep" data-i="${i}" style="--c:${X(c.color)}"><span class="h"><span class="dot"></span>${X(c.name)}${e.s?.theme?" · "+X(e.s.theme):""}${e.s?.time?" "+X(e.s.time):""}</span><span class="n">${X(e.title||"소재를 정해야 합니다")}</span><span class="s ${z}">${K[z]}</span>${e.proposed?'<span class="prop">날짜 제안</span>':""}${big&&e.views!=null?`<span class="prop">조회 ${e.views.toLocaleString()}</span>`:""}${e.steps.length&&["making","idea","late"].includes(z)?`<span class="bar" title="${e.steps.filter(s=>s[1]).length}/${e.steps.length}단계">${e.steps.map(s=>`<i class="${s[1]?"y":""}"></i>`).join("")}</span>`:""}</button>`}
+function todos(){const me=[],ai=[],lim=add(T,10),P=(a,e,w)=>a.push([e,w]);
+ for(const e of B.episodes){if(only&&only!=e.ch||e.state=="up")continue;const miss=e.steps.filter(s=>!s[1]).map(s=>s[0]);const own=[...(e.me||[])];
+  if(e.state=="ready")own.push(Object.keys(CH[e.ch].slots).length?"캡컷에서 보고 내보낸 뒤 예약하기":"완성본 보고 예약하기");if(miss.includes("대표님 확인")&&miss.every(m=>["대표님 확인","업로드 정보"].includes(m)))own.push("완성본 보고 좋은지 말씀해 주기");if(own.length)P(me,e,own.join(" · "));
+  const m=miss.filter(m=>m!="대표님 확인");if(m.length)P(ai,e,m.join(" · ")+" 만들기")}
+ for(let d=T;d<=lim;d=add(d,1))on(d).filter(e=>e.state=="empty").forEach(e=>P(me,e,`${e.s.theme} 편 소재 정하기`));
+ const by=(a,b)=>(a[0].date||"9").localeCompare(b[0].date||"9");return[me.sort(by),ai.sort(by)]}
+function draw(){T=iso(new Date());CH=Object.fromEntries(B.channels.map(c=>[c.id,c]));items=[];
+ const u=new Date(B.updated),h=(Date.now()-u)/36e5;$("#upd").innerHTML=`${u.getMonth()+1}월 ${u.getDate()}일 ${u.getHours()}:${String(u.getMinutes()).padStart(2,0)}에 확인한 상태`+(h>26?` <span class="stale">하루 넘게 갱신되지 않았습니다</span>`:"");
+ const ok=e=>["up","booked","ready"].includes(e.state);
+ // 매일 올리는 채널은 며칠까지 이어지는지, 나머지는 준비된 편 수
+ const run=c=>{let d=T;while(B.episodes.some(e=>e.ch==c.id&&e.date==d&&ok(e)))d=add(d,1);return d};
+ $("#stock").innerHTML=B.channels.map(c=>{const n=B.episodes.filter(e=>e.ch==c.id&&["ready","booked"].includes(e.state)).length,m=B.episodes.filter(e=>e.ch==c.id&&["making","idea"].includes(e.state)).length,r=c.daily&&run(c);
+  return `<button data-c="${X(c.id)}" aria-pressed="${only==c.id}" style="--c:${X(c.color)}"><b><span class="dot"></span>${X(c.name)}</b><span>준비 완료 ${n}편 · 만드는 중 ${m}편</span>${c.daily?`<span>${r==T?"오늘 편부터 준비가 필요합니다":mdw(add(r,-1))+"까지 이어집니다"}</span>`:""}</button>`}).join("");
+ const L=B.channels.find(c=>c.daily&&(!only||only==c.id));if(L){const r=run(L),e=on(r).find(e=>e.ch==L.id);$("#lead").textContent=`${L.name}는 ${mdw(r)}요일 편부터 ${!e||e.state=="empty"?"소재가 비어 있습니다":"아직 준비가 덜 됐습니다"}.`}else $("#lead").textContent=CH[only]?.note||"";
+ const [me,ai]=todos(),row=(a,k)=>a.map(([e,w],n)=>{const i=items.push(e)-1;return `<button data-i="${i}" ${n>5&&!all[k]?"hidden":""}><span class="d">${e.date?mdw(e.date):"날짜 없음"}</span><span class="w">${X(w)}</span><span class="t">${X(CH[e.ch].name)}${e.code?" "+X(e.code):""}${e.title?" · "+X(e.title):""}</span></button>`}).join("")+(a.length>6&&!all[k]?`<button class="more" data-m="${k}">${a.length-6}개 더 보기</button>`:"")||'<p style="padding:14px 16px" class="sub">지금은 없습니다.</p>';
+ $("#me").innerHTML=row(me,"me");$("#ai").innerHTML=row(ai,"ai");
+ const n=D(T).getDay(),mon=add(T,-((n+6)%7)+wk*7);$("#wk").textContent=`편성표 ${md(mon)} ~ ${md(add(mon,6))}`;
+ $("#grid").innerHTML=Array.from({length:7},(_,i)=>add(mon,i)).map(d=>`<div class="day ${d==T?"today":d<T?"past":""}"><p>${mdw(d)}<span>${d==T?"오늘":""}</span></p>${on(d).map(e=>card(e)).join("")}</div>`).join("");
+ const no='<p class="sub" style="padding:10px 8px">지금은 없습니다.</p>',f=e=>!only||only==e.ch;
+ $("#nodate").innerHTML=B.episodes.filter(e=>!e.date&&f(e)).map(e=>card(e,1)).join("")||no;
+ $("#recent").innerHTML=B.channels.filter(c=>!only||only==c.id).flatMap(c=>(c.recent||[]).slice(0,6).map(v=>{const e=B.episodes.find(e=>e.video==v.id);return card({...(e||{steps:[]}),ch:c.id,title:v.title,state:"up",video:v.id,views:v.views},1)})).join("")||no;
+ $("#ideas").innerHTML=B.channels.filter(c=>!only||only==c.id).flatMap(c=>Object.entries(c.ideas||{}).map(([t,a])=>`<p><b>${X(c.name)} · ${X(t)}</b>${a.map(X).join(" / ")}</p>`)).join("")||no}
+function detail(e){const c=CH[e.ch],z=st(e),who=`${c.name} ${e.code||""} ${e.date?mdw(e.date):""}`.replace(/ +/g," ").trim(),q=(l,m)=>`<button class="q" data-copy="${X(m)}">${l}</button>`;
+ $("#din").innerHTML=`<p class="sub">${X(who)}${e.s?.theme?" · "+X(e.s.theme):""}</p><h3 id="dt">${X(e.title||"소재를 정해야 합니다")}</h3><span class="s ${z}">${K[z]}</span>${e.proposed?'<span class="prop">날짜는 제안입니다</span>':""}
+ ${e.steps.length?`<ul class="steps">${e.steps.map(s=>`<li class="${s[1]?"y":""}">${s[1]?"✓":"–"} ${X(s[0])}</li>`).join("")}</ul>`:""}${[...(e.me||[]).map(m=>"대표님: "+m),e.warn,e.note,e.proposed&&c.note].filter(Boolean).map(t=>`<p class="box">${X(t)}</p>`).join("")}
+ ${e.state=="empty"&&c.ideas?.[e.s.theme]?`<p class="box">후보: ${c.ideas[e.s.theme].map(X).join(" / ")}</p>`:""}
+ <div class="act">${e.video?`<a href="https://youtu.be/${encodeURIComponent(e.video)}" target="_blank" rel="noopener">유튜브에서 보기</a>`:""}${e.title?q("제목 복사",e.title):""}${e.state=="empty"?q("「소재 정할게」 복사",`${who} ${e.s.theme} 편 소재는 `):e.state!="up"?q("「예약했어」 복사",`편성판: ${who} 예약했어`)+q("「올렸어」 복사",`편성판: ${who} 올렸어`)+q("「날짜 옮겨」 복사",`편성판: ${who} 날짜를 `):""}<button class="q" data-x>닫기</button></div>${e.state!="up"?'<p class="sub" style="margin-top:12px">복사한 말을 클로드에게 붙여 넣으시면 편성판에 반영합니다.</p>':""}`;$("#dlg").showModal()}
+let tt;document.addEventListener("click",async v=>{const t=v.target;if(t.id=="dlg"||t.closest("[data-x]"))return $("#dlg").close();const b=t.closest("button");if(!b)return;
+ if(b.dataset.i)detail(items[b.dataset.i]);else if(b.dataset.c){only=only==b.dataset.c?null:b.dataset.c;draw()}else if(b.dataset.m){all[b.dataset.m]=1;draw()}else if(b.dataset.w){wk=+b.dataset.w?wk+ +b.dataset.w:0;draw()}
+ else if(b.dataset.copy){let m="복사했습니다";try{await navigator.clipboard.writeText(b.dataset.copy)}catch{m="복사하지 못했습니다. 글을 길게 눌러 복사해 주세요."}$("#dlg").close();const o=$("#toast");o.textContent=m;o.hidden=false;clearTimeout(tt);tt=setTimeout(()=>o.hidden=true,2200)}});
+localStorage.board?start(localStorage.board):$("#gate").hidden=false;
+</script></body></html>
