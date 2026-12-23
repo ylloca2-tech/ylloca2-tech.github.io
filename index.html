@@ -43,11 +43,11 @@ dialog{border:0;border-radius:18px;padding:0;margin:auto;width:min(560px,calc(10
 <script>
 const $=s=>document.querySelector(s),X=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),W="일월화수목금토",K={up:"올림",booked:"예약됨",ready:"완성",making:"만드는 중",idea:"소재만",empty:"비어 있음",late:"날짜 지남"};
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,0)}-${String(d.getDate()).padStart(2,0)}`,D=s=>new Date(s+"T00:00"),add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},md=s=>`${D(s).getMonth()+1}/${D(s).getDate()}`,mdw=s=>`${md(s)} ${W[D(s).getDay()]}`;
-let B,CH,T,wk=0,only=null,items=[],all={};
+let seen,B,CH,T,wk=0,only=null,items=[],all={};
 const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt());
-async function open_(pw){const p=await(await fetch("data.enc.json",{cache:"no-store"})).json(),s=crypto.subtle,k=await s.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]),
+async function open_(pw){const p=await(await fetch("data.enc.json?t="+Date.now(),{cache:"no-store"})).json(),s=crypto.subtle,k=await s.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]),
  key=await s.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:ub(p.salt),iterations:p.iter},k,{name:"AES-GCM",length:256},false,["decrypt"]);let r;
- try{r=await s.decrypt({name:"AES-GCM",iv:ub(p.iv)},key,ub(p.ct))}catch{throw Error("pw")}return JSON.parse(new TextDecoder().decode(r))}
+ try{r=await s.decrypt({name:"AES-GCM",iv:ub(p.iv)},key,ub(p.ct))}catch{throw Error("pw")}seen=p.iv;return JSON.parse(new TextDecoder().decode(r))}
 async function start(pw){try{B=await open_(pw);localStorage.board=pw;$("#gate").hidden=true;$("main").hidden=false;draw()}catch(e){$("#gate").hidden=false;if(e.message=="pw")localStorage.removeItem("board");$("#gate [role]").textContent=e.message=="pw"?"비밀번호가 다릅니다. 다시 넣어 주세요.":"내용을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요."}}
 $("#gate").onsubmit=e=>{e.preventDefault();start($("#pw").value.trim().toLowerCase())};
 
@@ -86,5 +86,8 @@ function detail(e){const c=CH[e.ch],z=st(e),who=`${c.name} ${e.code||""} ${e.dat
 let tt;document.addEventListener("click",async v=>{const t=v.target;if(t.id=="dlg"||t.closest("[data-x]"))return $("#dlg").close();const b=t.closest("button");if(!b)return;
  if(b.dataset.i)detail(items[b.dataset.i]);else if(b.dataset.c){only=only==b.dataset.c?null:b.dataset.c;draw()}else if(b.dataset.m){all[b.dataset.m]=1;draw()}else if(b.dataset.w){wk=+b.dataset.w?wk+ +b.dataset.w:0;draw()}
  else if(b.dataset.copy){let m="복사했습니다";try{await navigator.clipboard.writeText(b.dataset.copy)}catch{m="복사하지 못했습니다. 글을 길게 눌러 복사해 주세요."}$("#dlg").close();const o=$("#toast");o.textContent=m;o.hidden=false;clearTimeout(tt);tt=setTimeout(()=>o.hidden=true,2200)}});
+// 열어 둔 화면도 저절로 새로 고친다: 3분마다 · 다른 창에서 돌아올 때. 새 자료일 때만 풀고, 상세 창이 열려 있으면 닫힌 뒤에 바꾼다. 못 읽으면 지금 화면을 그대로 둔다
+let busy=0;async function fresh(){if(busy||!B||document.hidden||$("#dlg").open)return;busy=1;try{const p=await(await fetch("data.enc.json?t="+Date.now(),{cache:"no-store"})).json();if(p.iv!=seen){const n=await open_(localStorage.board);if(new Date(n.updated)>=new Date(B.updated)&&!$("#dlg").open){B=n;draw()}else seen=null}else if(T!=iso(new Date()))draw()}catch{}busy=0}
+setInterval(fresh,18e4);document.addEventListener("visibilitychange",fresh);addEventListener("focus",fresh);addEventListener("pageshow",fresh);$("#dlg").addEventListener("close",fresh);
 localStorage.board?start(localStorage.board):$("#gate").hidden=false;
 </script></body></html>
