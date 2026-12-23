@@ -40,7 +40,7 @@ dialog{border:0;border-radius:18px;padding:0;margin:auto;width:min(560px,calc(10
 <section><h2>소재 후보</h2><div class="list ideas" id="ideas"></div></section></main>
 <dialog id="dlg" aria-labelledby="dt"><div class="in" id="din"></div></dialog><div id="toast" role="status" hidden></div>
 <script>
-const $=s=>document.querySelector(s),X=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),W="일월화수목금토",K={up:"올림",booked:"예약됨",ready:"준비 완료",making:"만드는 중",idea:"소재만",empty:"비어 있음",late:"날짜 지남"};
+const $=s=>document.querySelector(s),X=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),W="일월화수목금토",K={up:"올림",booked:"예약됨",ready:"완성",making:"만드는 중",idea:"소재만",empty:"비어 있음",late:"날짜 지남"};
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,0)}-${String(d.getDate()).padStart(2,0)}`,D=s=>new Date(s+"T00:00"),add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},md=s=>`${D(s).getMonth()+1}/${D(s).getDate()}`,mdw=s=>`${md(s)} ${W[D(s).getDay()]}`;
 let B,CH,T,wk=0,only=null,items=[],all={};
 const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt());
@@ -53,11 +53,11 @@ $("#gate").onsubmit=e=>{e.preventDefault();start($("#pw").value.trim().toLowerCa
 function slot(c,d){const s=c.slots[W[D(d).getDay()]];return s&&d>=(c.from||"")?s:null}
 function on(d){const o=[];for(const c of B.channels){if(only&&only!=c.id)continue;const e=B.episodes.filter(e=>e.ch==c.id&&e.date==d),s=slot(c,d);
   if(e.length)e.forEach(x=>o.push({...x,s}));else if(s&&d>=T)o.push({ch:c.id,date:d,state:"empty",steps:[],s})}return o}
-const st=e=>e.date&&e.date<T&&e.state!="up"?"late":e.state;
-function card(e,big){const c=CH[e.ch],i=items.push(e)-1,z=st(e);return `<button class="ep" data-i="${i}" style="--c:${X(c.color)}"><span class="h"><span class="dot"></span>${X(c.name)}${e.s?.theme?" · "+X(e.s.theme):""}${e.s?.time?" "+X(e.s.time):""}</span><span class="n">${X(e.title||"소재를 정해야 합니다")}</span><span class="s ${z}">${K[z]}</span>${e.proposed?'<span class="prop">날짜 제안</span>':""}${big&&e.views!=null?`<span class="prop">조회 ${e.views.toLocaleString()}</span>`:""}${e.steps.length&&["making","idea","late"].includes(z)?`<span class="bar" title="${e.steps.filter(s=>s[1]).length}/${e.steps.length}단계">${e.steps.map(s=>`<i class="${s[1]?"y":""}"></i>`).join("")}</span>`:""}</button>`}
+const lab=(e,z)=>["ready","making"].includes(z)&&e.stage||K[z];const st=e=>e.date&&e.date<T&&e.state!="up"?"late":e.state;
+function card(e,big){const c=CH[e.ch],i=items.push(e)-1,z=st(e);return `<button class="ep" data-i="${i}" style="--c:${X(c.color)}"><span class="h"><span class="dot"></span>${X(c.name)}${e.s?.theme?" · "+X(e.s.theme):""}${e.s?.time?" "+X(e.s.time):""}</span><span class="n">${X(e.title||"소재를 정해야 합니다")}</span><span class="s ${z}">${X(lab(e,z))}</span>${e.proposed?'<span class="prop">날짜 제안</span>':""}${big&&e.views!=null?`<span class="prop">조회 ${e.views.toLocaleString()}</span>`:""}${e.steps.length&&["making","idea","late"].includes(z)?`<span class="bar" title="${e.steps.filter(s=>s[1]).length}/${e.steps.length}단계">${e.steps.map(s=>`<i class="${s[1]?"y":""}"></i>`).join("")}</span>`:""}</button>`}
 function todos(){const me=[],ai=[],lim=add(T,10),P=(a,e,w)=>a.push([e,w]);
  for(const e of B.episodes){if(only&&only!=e.ch||e.state=="up")continue;const miss=e.steps.filter(s=>!s[1]).map(s=>s[0]);const own=[...(e.me||[])];
-  if(e.state=="ready")own.push(Object.keys(CH[e.ch].slots).length?"캡컷에서 보고 내보낸 뒤 예약하기":"완성본 보고 예약하기");if(miss.includes("대표님 확인")&&miss.every(m=>["대표님 확인","업로드 정보"].includes(m)))own.push("완성본 보고 좋은지 말씀해 주기");if(own.length)P(me,e,own.join(" · "));
+  if(e.state=="ready"&&!miss.includes("대표님 확인"))own.push(Object.keys(CH[e.ch].slots).length?"캡컷에서 보고 내보낸 뒤 예약하기":"완성본 보고 예약하기");if(miss.includes("대표님 확인")&&miss.every(m=>["대표님 확인","업로드 정보"].includes(m)))own.push("완성본 보고 좋은지 말씀해 주기");if(own.length)P(me,e,own.join(" · "));
   const m=miss.filter(m=>m!="대표님 확인");if(m.length)P(ai,e,m.join(" · ")+" 만들기")}
  for(let d=T;d<=lim;d=add(d,1))on(d).filter(e=>e.state=="empty").forEach(e=>P(me,e,`${e.s.theme} 편 소재 정하기`));
  const by=(a,b)=>(a[0].date||"9").localeCompare(b[0].date||"9");return[me.sort(by),ai.sort(by)]}
@@ -67,8 +67,8 @@ function draw(){T=iso(new Date());CH=Object.fromEntries(B.channels.map(c=>[c.id,
  // 매일 올리는 채널은 며칠까지 이어지는지, 나머지는 준비된 편 수
  const run=c=>{let d=T;while(B.episodes.some(e=>e.ch==c.id&&e.date==d&&ok(e)))d=add(d,1);return d};
  $("#stock").innerHTML=B.channels.map(c=>{const n=B.episodes.filter(e=>e.ch==c.id&&["ready","booked"].includes(e.state)).length,m=B.episodes.filter(e=>e.ch==c.id&&["making","idea"].includes(e.state)).length,r=c.daily&&run(c);
-  return `<button data-c="${X(c.id)}" aria-pressed="${only==c.id}" style="--c:${X(c.color)}"><b><span class="dot"></span>${X(c.name)}</b><span>준비 완료 ${n}편 · 만드는 중 ${m}편</span>${c.daily?`<span>${r==T?"오늘 편부터 준비가 필요합니다":mdw(add(r,-1))+"까지 이어집니다"}</span>`:""}</button>`}).join("");
- const L=B.channels.find(c=>c.daily&&(!only||only==c.id));if(L){const r=run(L),e=on(r).find(e=>e.ch==L.id);$("#lead").textContent=`${L.name}는 ${mdw(r)}요일 편부터 ${!e||e.state=="empty"?"소재가 비어 있습니다":"아직 준비가 덜 됐습니다"}.`}else $("#lead").textContent=CH[only]?.note||"";
+  return `<button data-c="${X(c.id)}" aria-pressed="${only==c.id}" style="--c:${X(c.color)}"><b><span class="dot"></span>${X(c.name)}</b><span>${c.daily?"캡컷 완료":"완성"} ${n}편 · 만드는 중 ${m}편</span>${c.daily?`<span>${r==T?"오늘 편부터 준비가 필요합니다":mdw(add(r,-1))+"까지 이어집니다"}</span>`:""}</button>`}).join("");
+ const L=B.channels.find(c=>c.daily&&(!only||only==c.id));if(L){const r=run(L),e=on(r).find(e=>e.ch==L.id);$("#lead").textContent=`${L.name}는 ${mdw(r)}요일 편부터 ${!e||e.state=="empty"?"소재가 비어 있습니다":"아직 만드는 중입니다"}.`}else $("#lead").textContent=CH[only]?.note||"";
  const [me,ai]=todos(),row=(a,k)=>a.map(([e,w],n)=>{const i=items.push(e)-1;return `<button data-i="${i}" ${n>5&&!all[k]?"hidden":""}><span class="d">${e.date?mdw(e.date):"날짜 없음"}</span><span class="w">${X(w)}</span><span class="t">${X(CH[e.ch].name)}${e.code?" "+X(e.code):""}${e.title?" · "+X(e.title):""}</span></button>`}).join("")+(a.length>6&&!all[k]?`<button class="more" data-m="${k}">${a.length-6}개 더 보기</button>`:"")||'<p style="padding:14px 16px" class="sub">지금은 없습니다.</p>';
  $("#me").innerHTML=row(me,"me");$("#ai").innerHTML=row(ai,"ai");
  const n=D(T).getDay(),mon=add(T,-((n+6)%7)+wk*7);$("#wk").textContent=`편성표 ${md(mon)} ~ ${md(add(mon,6))}`;
@@ -78,7 +78,7 @@ function draw(){T=iso(new Date());CH=Object.fromEntries(B.channels.map(c=>[c.id,
  $("#recent").innerHTML=B.channels.filter(c=>!only||only==c.id).flatMap(c=>(c.recent||[]).slice(0,6).map(v=>{const e=B.episodes.find(e=>e.video==v.id);return card({...(e||{steps:[]}),ch:c.id,title:v.title,state:"up",video:v.id,views:v.views},1)})).join("")||no;
  $("#ideas").innerHTML=B.channels.filter(c=>!only||only==c.id).flatMap(c=>Object.entries(c.ideas||{}).map(([t,a])=>`<p><b>${X(c.name)} · ${X(t)}</b>${a.map(X).join(" / ")}</p>`)).join("")||no}
 function detail(e){const c=CH[e.ch],z=st(e),who=`${c.name} ${e.code||""} ${e.date?mdw(e.date):""}`.replace(/ +/g," ").trim(),q=(l,m)=>`<button class="q" data-copy="${X(m)}">${l}</button>`;
- $("#din").innerHTML=`<p class="sub">${X(who)}${e.s?.theme?" · "+X(e.s.theme):""}</p><h3 id="dt">${X(e.title||"소재를 정해야 합니다")}</h3><span class="s ${z}">${K[z]}</span>${e.proposed?'<span class="prop">날짜는 제안입니다</span>':""}
+ $("#din").innerHTML=`<p class="sub">${X(who)}${e.s?.theme?" · "+X(e.s.theme):""}</p><h3 id="dt">${X(e.title||"소재를 정해야 합니다")}</h3><span class="s ${z}">${X(lab(e,z))}</span>${e.proposed?'<span class="prop">날짜는 제안입니다</span>':""}
  ${e.steps.length?`<ul class="steps">${e.steps.map(s=>`<li class="${s[1]?"y":""}">${s[1]?"✓":"–"} ${X(s[0])}</li>`).join("")}</ul>`:""}${[...(e.me||[]).map(m=>"대표님: "+m),e.warn,e.note,e.proposed&&c.note].filter(Boolean).map(t=>`<p class="box">${X(t)}</p>`).join("")}
  ${e.state=="empty"&&c.ideas?.[e.s.theme]?`<p class="box">후보: ${c.ideas[e.s.theme].map(X).join(" / ")}</p>`:""}
  <div class="act">${e.video?`<a href="https://youtu.be/${encodeURIComponent(e.video)}" target="_blank" rel="noopener">유튜브에서 보기</a>`:""}${e.title?q("제목 복사",e.title):""}${e.state=="empty"?q("「소재 정할게」 복사",`${who} ${e.s.theme} 편 소재는 `):e.state!="up"?q("「예약했어」 복사",`편성판: ${who} 예약했어`)+q("「올렸어」 복사",`편성판: ${who} 올렸어`)+q("「날짜 옮겨」 복사",`편성판: ${who} 날짜를 `):""}<button class="q" data-x>닫기</button></div>${e.state!="up"?'<p class="sub" style="margin-top:12px">복사한 말을 클로드에게 붙여 넣으시면 편성판에 반영합니다.</p>':""}`;$("#dlg").showModal()}
