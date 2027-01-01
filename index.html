@@ -93,8 +93,8 @@ function detail(e){const c=CH[e.ch],z=st(e),who=`${c.name} ${e.code||""} ${e.dat
 let tt;document.addEventListener("click",async v=>{const t=v.target;if(t.id=="dlg"||t.closest("[data-x]"))return $("#dlg").close();const b=t.closest("button");if(!b)return;
  if(b.dataset.i)detail(items[b.dataset.i]);else if(b.dataset.p)post(rows[b.dataset.p]);else if(b.dataset.d){day=b.dataset.d==iso(new Date())?null:b.dataset.d;drawI()}else if(b.dataset.v){localStorage.tab=b.dataset.v;drawI();scrollTo(0,0)}else if(b.dataset.c){only=only==b.dataset.c?null:b.dataset.c;draw()}else if(b.dataset.w){wk=+b.dataset.w?wk+ +b.dataset.w:0;draw()}
  else if(b.dataset.copy){let m="복사했습니다";try{await navigator.clipboard.writeText(b.dataset.copy)}catch{m="복사하지 못했습니다. 글을 길게 눌러 복사해 주세요."}$("#dlg").close();const o=$("#toast");o.textContent=m;o.hidden=false;clearTimeout(tt);tt=setTimeout(()=>o.hidden=true,2200)}});
-// 열어 둔 화면도 저절로 새로 고친다: 3분마다 · 다른 창에서 돌아올 때. 새 자료일 때만 풀고, 상세 창이 열려 있으면 닫힌 뒤에 바꾼다. 못 읽으면 지금 화면을 그대로 둔다
+// 열어 둔 화면도 저절로 새로 고친다: 1분마다 · 다른 창에서 돌아올 때. 새 자료일 때만 풀고, 상세 창이 열려 있으면 닫힌 뒤에 바꾼다. 못 읽으면 지금 화면을 그대로 둔다
 let busy=0;async function fresh(){if(busy||!B||document.hidden||$("#dlg").open)return;busy=1;try{const p=await(await fetch("data.enc.json?t="+Date.now(),{cache:"no-store"})).json();if(p.iv!=seen){const n=await open_(localStorage.board);if(new Date(n.updated)>=new Date(B.updated)&&!$("#dlg").open){B=n;draw()}else seen=null}else if(T!=iso(new Date()))draw();else drawI()}catch{}busy=0}
-setInterval(fresh,18e4);document.addEventListener("visibilitychange",fresh);addEventListener("focus",fresh);addEventListener("pageshow",fresh);$("#dlg").addEventListener("close",fresh);
+setInterval(fresh,6e4);document.addEventListener("visibilitychange",fresh);addEventListener("focus",fresh);addEventListener("pageshow",fresh);$("#dlg").addEventListener("close",fresh);
 localStorage.board?start(localStorage.board):$("#gate").hidden=false;
 </script></body></html>
